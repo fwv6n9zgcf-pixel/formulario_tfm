@@ -1,1 +1,269 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>Cuestionario de investigación UCM</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17212b;
+      background: #f5f7fa;
+      font-size: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 14px; }
+    main {
+      width: 100%; max-width: 760px; margin: 0 auto; padding: 28px;
+      background: #fff; border: 1px solid #dce3ea; border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(20, 35, 50, .06);
+    }
+    h1 { margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; }
+    h2 { margin: 0 0 18px; font-size: 1.35rem; line-height: 1.3; }
+    p { line-height: 1.6; }
+    .intro { color: #465563; margin-top: 0; }
+    .step { color: #526170; font-size: .9rem; margin: 0 0 14px; }
+    .field { margin: 22px 0; }
+    label, legend { display: block; font-weight: 700; margin-bottom: 9px; line-height: 1.4; }
+    input[type="text"], input[type="number"] {
+      width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid #aebbc8;
+      border-radius: 8px; font: inherit; background: #fff; color: #17212b;
+    }
+    input[readonly] { background: #f0f3f6; }
+    .choice {
+      display: flex; align-items: flex-start; gap: 12px; margin: 12px 0;
+      font-weight: 400; line-height: 1.45;
+    }
+    .choice input { width: 22px; height: 22px; flex: 0 0 auto; margin: 1px 0 0; }
+    .consent-text { border: 1px solid #dce3ea; border-radius: 10px; padding: 16px; }
+    .consent-text p { margin: 0 0 13px; }
+    .consent-text p:last-child { margin-bottom: 0; }
+    .code {
+      padding: 18px; border-radius: 10px; background: #eef4fa; text-align: center;
+      font-size: 1.6rem; font-weight: 700; letter-spacing: .08em; overflow-wrap: anywhere;
+    }
+    .hint { color: #536271; font-size: .9rem; line-height: 1.5; }
+    .message { padding: 14px 16px; border-radius: 9px; margin: 18px 0; line-height: 1.5; }
+    .error { background: #fff0ef; border: 1px solid #d98a83; color: #7d201a; }
+    .success { background: #edf7ef; border: 1px solid #8ab995; color: #174b25; }
+    button {
+      min-height: 54px; width: 100%; margin-top: 14px; padding: 13px 18px;
+      border: 0; border-radius: 9px; background: #174f7a; color: #fff;
+      font: inherit; font-weight: 700; cursor: pointer;
+    }
+    button:focus-visible, input:focus-visible { outline: 3px solid #f0b429; outline-offset: 3px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    [hidden] { display: none !important; }
+    footer { margin-top: 22px; color: #64717e; font-size: .82rem; line-height: 1.5; }
+    @media (max-width: 520px) {
+      body { padding: 10px; }
+      main { padding: 20px 16px; border-radius: 12px; }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section id="pantalla-consentimiento">
+    <p class="step">Pantalla 1 de 3 · Información y consentimiento</p>
+    <h1>Información y consentimiento</h1>
+    <div class="consent-text">
+      <p><strong>Título del estudio:</strong> Actitudes hacia la prevención del suicidio y necesidades formativas percibidas en estudiantes universitarios de grado de la Universidad Complutense de Madrid.</p>
+      <p>Sería de gran ayuda para nuestra investigadora que participases en un estudio que se está llevando a cabo en el Máster de Investigación, cuyo objetivo es evaluar las actitudes hacia la prevención del suicidio y las necesidades formativas percibidas en estudiantes universitarios de grado de la Universidad Complutense de Madrid (UCM).</p>
+      <p>En dicho estudio se recogerán respuestas relacionadas con la formación previa en prevención del suicidio, la titulación universitaria cursada y las actitudes y percepciones sobre la prevención del suicidio, mediante los instrumentos y preguntas incluidos en el cuestionario.</p>
+      <p>La información recogida se utilizará exclusivamente para los fines de esta investigación académica y para el análisis de los objetivos planteados en el estudio.</p>
+      <p>La participación es completamente voluntaria. Puedes decidir no participar o interrumpir tu participación sin que ello suponga ninguna consecuencia negativa.</p>
+      <p>Puedes abandonar el cuestionario antes de enviarlo. Si los datos se recogen de forma anónima y no existe correspondencia entre el código y tu identidad, una vez enviado el cuestionario podría no ser posible identificar y retirar individualmente tus respuestas.</p>
+      <p>No se solicitarán datos identificativos directos, como nombre, apellidos, teléfono o correo corporativo. La información se tratará de acuerdo con las condiciones de confidencialidad y protección de datos establecidas para el estudio.</p>
+      <p>Al continuar, declaras que has leído y comprendido la información proporcionada, que has tenido la oportunidad de decidir libremente y que aceptas participar voluntariamente en esta investigación.</p>
+    </div>
+    <div class="field">
+      <label class="choice" for="acepto">
+        <input id="acepto" type="checkbox" required>
+        He leído la información y acepto participar voluntariamente en este estudio.
+      </label>
+    </div>
+    <button id="continuar-consentimiento" type="button" disabled>Continuar</button>
+  </section>
+
+  <section id="pantalla-codigo" hidden>
+    <p class="step">Pantalla 2 de 3 · Código de participante</p>
+    <h1>Tu código de participante</h1>
+    <p>Este código se ha generado aleatoriamente. Consérvalo por si necesitas consultarlo más adelante.</p>
+    <div id="codigo-visible" class="code" aria-live="polite"></div>
+    <p class="hint">El código no contiene tu nombre ni otros datos identificativos.</p>
+    <button id="continuar-preguntas" type="button">Continuar al cuestionario</button>
+  </section>
+
+  <section id="pantalla-preguntas" hidden>
+    <p class="step">Pantalla 3 de 3 · Preguntas</p>
+    <h1>Cuestionario</h1>
+    <p class="intro">Responde a todos los campos para poder enviar el cuestionario.</p>
+
+    <form id="formulario" novalidate>
+      <div class="field">
+        <label>V1 · ¿Tiene formación previa basada en prevención del suicidio?</label>
+        <label class="choice"><input type="radio" name="formacion_previa" value="Sí" required> Sí</label>
+        <label class="choice"><input type="radio" name="formacion_previa" value="No" required> No</label>
+      </div>
+
+      <div class="field">
+        <label for="titulacion">V2 · ¿Qué estudios cursa actualmente?</label>
+        <input id="titulacion" name="titulacion" type="text" maxlength="160" required autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="codigo">V3 · Código identificativo del participante.</label>
+        <input id="codigo" name="codigo" type="text" readonly required>
+        <p class="hint">Código generado por el formulario; no lo modifiques.</p>
+      </div>
+
+      <div class="field">
+        <label for="puntuacion_ASQ">V4 · Puntuación obtenida en la escala ASQ</label>
+        <input id="puntuacion_ASQ" name="puntuacion_ASQ" type="number" step="any" inputmode="decimal" required>
+        <p class="hint">Introduce los decimales con punto (por ejemplo, 2.5).</p>
+      </div>
+
+      <div class="field">
+        <label for="puntuacion_atts">V5 · Puntuación obtenida en la escala ATTS.</label>
+        <input id="puntuacion_atts" name="puntuacion_atts" type="number" step="1" inputmode="numeric" required>
+      </div>
+
+      <div class="field">
+        <label for="puntuacion_asps">V6 · Puntuación obtenida en la escala ASPS.</label>
+        <input id="puntuacion_asps" name="puntuacion_asps" type="number" step="1" inputmode="numeric" required>
+      </div>
+
+      <div id="mensaje-envio" role="alert" aria-live="assertive" hidden></div>
+      <button id="boton-enviar" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <section id="pantalla-confirmacion" hidden>
+    <h1>Cuestionario enviado</h1>
+    <div class="message success">
+      Tus respuestas se han enviado correctamente. No es necesario que vuelvas a enviarlas.
+    </div>
+    <p>Tu código de participante es:</p>
+    <div id="codigo-confirmacion" class="code"></div>
+  </section>
+
+  <footer>
+    Estudio académico de la Universidad Complutense de Madrid. No introduzcas datos personales identificativos.
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "PEGA_AQUI_TU_PROJECT_URL";
+  const SUPABASE_ANON_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICA";
+
+  let clienteSupabase = null;
+  if (window.supabase && SUPABASE_URL !== "PEGA_AQUI_TU_PROJECT_URL" &&
+      SUPABASE_ANON_KEY !== "PEGA_AQUI_TU_CLAVE_PUBLICA") {
+    clienteSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  const pantallaConsentimiento = document.getElementById("pantalla-consentimiento");
+  const pantallaCodigo = document.getElementById("pantalla-codigo");
+  const pantallaPreguntas = document.getElementById("pantalla-preguntas");
+  const pantallaConfirmacion = document.getElementById("pantalla-confirmacion");
+  const casillaConsentimiento = document.getElementById("acepto");
+  const botonContinuarConsentimiento = document.getElementById("continuar-consentimiento");
+  const formulario = document.getElementById("formulario");
+  const botonEnviar = document.getElementById("boton-enviar");
+  const mensajeEnvio = document.getElementById("mensaje-envio");
+
+  function generarCodigoParticipante() {
+    const bytes = new Uint8Array(6);
+    window.crypto.getRandomValues(bytes);
+    return "UCM-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+  }
+  const codigoParticipante = generarCodigoParticipante();
+  document.getElementById("codigo-visible").textContent = codigoParticipante;
+  document.getElementById("codigo").value = codigoParticipante;
+
+  function mostrarPantalla(pantallaActiva) {
+    [pantallaConsentimiento, pantallaCodigo, pantallaPreguntas, pantallaConfirmacion]
+      .forEach(pantalla => pantalla.hidden = pantalla !== pantallaActiva);
+    window.scrollTo(0, 0);
+  }
+
+  casillaConsentimiento.addEventListener("change", () => {
+    botonContinuarConsentimiento.disabled = !casillaConsentimiento.checked;
+  });
+  botonContinuarConsentimiento.addEventListener("click", () => {
+    if (casillaConsentimiento.checked) mostrarPantalla(pantallaCodigo);
+  });
+  document.getElementById("continuar-preguntas").addEventListener("click", () => {
+    mostrarPantalla(pantallaPreguntas);
+  });
+
+  function configuracionCorrecta() {
+    return clienteSupabase !== null;
+  }
+
+  function validarFormulario() {
+    if (!formulario.reportValidity()) return false;
+
+    const atts = document.getElementById("puntuacion_atts");
+    const asps = document.getElementById("puntuacion_asps");
+    if (!Number.isInteger(Number(atts.value)) || !Number.isInteger(Number(asps.value))) {
+      mostrarError("Las puntuaciones ATTS y ASPS deben ser números enteros.");
+      return false;
+    }
+    return true;
+  }
+
+  function mostrarError(texto) {
+    mensajeEnvio.textContent = texto;
+    mensajeEnvio.className = "message error";
+    mensajeEnvio.hidden = false;
+  }
+
+  formulario.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    mensajeEnvio.hidden = true;
+
+    if (!validarFormulario()) return;
+
+    if (!configuracionCorrecta()) {
+      mostrarError("El formulario todavía no está conectado a Supabase. La persona responsable debe completar SUPABASE_URL y SUPABASE_ANON_KEY en el código.");
+      return;
+    }
+
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Enviando…";
+
+    const datos = {
+      formacion_previa: formulario.elements["formacion_previa"].value,
+      titulacion: document.getElementById("titulacion").value.trim(),
+      codigo: codigoParticipante,
+      puntuacion_ASQ: Number(document.getElementById("puntuacion_ASQ").value),
+      puntuacion_atts: Number(document.getElementById("puntuacion_atts").value),
+      puntuacion_asps: Number(document.getElementById("puntuacion_asps").value),
+      consentimiento: true
+    };
+
+    try {
+      const { error } = await clienteSupabase
+        .from("participantes")
+        .insert([datos]);
+
+      if (error) throw error;
+
+      document.getElementById("codigo-confirmacion").textContent = codigoParticipante;
+      mostrarPantalla(pantallaConfirmacion);
+    } catch (error) {
+      console.error("Error al guardar las respuestas:", error);
+      mostrarError("No se han podido enviar tus respuestas. Comprueba tu conexión e inténtalo de nuevo. Si el problema continúa, informa a la persona responsable del estudio. Tus respuestas siguen en esta pantalla.");
+      botonEnviar.disabled = false;
+      botonEnviar.textContent = "Reintentar envío";
+    }
+  });
+</script>
+</body>
+</html>
